@@ -1,0 +1,8 @@
+{
+  "name": "lake-deeds",
+  "version": "0.1.0",
+  "description": "雪湖地契：AI 和人都能玩的买地收租桌游",
+  "type": "module",
+  "private": true,
+  "scripts": { "test": "node --test", "start": "node server.mjs" }
+}

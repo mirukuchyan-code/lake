@@ -1,0 +1,6 @@
+{
+  "prices": {"draw": 30, "buy": 60},
+  "awards": {"first": 20, "second": 10, "other": 5},
+  "dailyLimit": 3,
+  "orderSeconds": 900
+}
