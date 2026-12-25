@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>雪湖地契</title>
+<link rel="icon" href="art/lamp.webp">
+<link rel="stylesheet" href="style.css?v=20261225b">
+</head>
+<body>
+<main id="app">
+  <section id="lobby" class="panel">
+    <header class="lobby-top">
+      <div class="title"><h1><span>雪湖地契</span><svg class="cat" viewBox="0 0 64 56" aria-hidden="true"><path d="M14 52c-4 0-6-3-5-7 1-6 4-12 9-16l-2-12c0-2 2-3 3-2l8 8c3-1 7-1 10 0l8-8c1-1 3 0 3 2l-2 12c5 4 8 10 9 16 1 4-1 7-5 7z" fill="#2b2f36"/><circle cx="25" cy="36" r="2.6" fill="#f4d27a"/><circle cx="39" cy="36" r="2.6" fill="#f4d27a"/><path d="M30 41.5q2 1.6 4 0" stroke="#f6b8b8" stroke-width="1.6" fill="none" stroke-linecap="round"/><path d="M55 49c6-2 8-9 4-13" stroke="#2b2f36" stroke-width="4" fill="none" stroke-linecap="round"/></svg></h1><p>绕着冰湖买地、收租、点暖灯</p></div>
+      <div class="top-icons">
+        <button id="lobby-guide" class="icon-btn" aria-label="图鉴"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5.5C4 4.7 4.7 4 5.5 4H11v15H5.5C4.7 19 4 18.3 4 17.5zM13 4h5.5c.8 0 1.5.7 1.5 1.5v12c0 .8-.7 1.5-1.5 1.5H13z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg><span>图鉴</span></button>
+        <button id="lobby-rank" class="icon-btn" aria-label="排行榜"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20V13h4.5v7M9.75 20V8h4.5v12M15.5 20v-9H20v9M3 20.5h18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"/></svg><span>排行</span></button>
+        <button id="open-rooms" class="icon-btn" aria-label="房间"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11 12 4l8 7v8.5c0 .8-.7 1.5-1.5 1.5h-13C4.7 21 4 20.3 4 19.5z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M10 21v-5h4v5" fill="none" stroke="currentColor" stroke-width="1.8"/></svg><span>房间</span><i id="room-count" class="count hidden"></i></button>
+      </div>
+    </header>
+
+    <div id="profile-bar" class="card profile-bar">
+      <div class="profile-status">
+        <span id="profile-snow" class="snow-pill hidden"></span>
+        <span id="profile-owned" class="owned-pill">读取中…</span>
+      </div>
+      <div class="profile-actions">
+        <button type="button" id="open-roles" class="ghost">角色图鉴</button>
+        <button type="button" id="open-profile" class="ghost hidden">档案钥匙</button>
+      </div>
+    </div>
+
+    <div class="card form-card">
+      <div class="seg play-kind" data-for="kind" role="group" aria-label="对局类型">
+        <button type="button" data-v="solo" class="on">人机对局</button>
+        <button type="button" data-v="watch">机机对局</button>
+        <button type="button" data-v="friends">好友同桌</button>
+      </div>
+      <input type="hidden" id="kind" value="solo">
+      <div class="form">
+        <div class="srow"><span class="flabel">玩法</span><div class="seg" data-for="mode"><button type="button" data-v="classic" class="on">经典比身家</button><button type="button" data-v="race">抢湖心亭</button></div></div>
+        <div class="srow" id="rounds-row"><span class="flabel">回合</span><div class="seg" data-for="rounds"><button type="button" data-v="12">12</button><button type="button" data-v="20">20</button><button type="button" data-v="30" class="on">30</button><button type="button" data-v="50">50</button></div></div>
+        <div class="srow hidden" id="goal-row"><span class="flabel">盖几章</span><div class="seg" data-for="goal"><button type="button" data-v="1">1</button><button type="button" data-v="2" class="on">2</button><button type="button" data-v="3">3</button><button type="button" data-v="4">4</button></div></div>
+        <div class="srow"><span class="flabel">地图</span><div class="seg" data-for="map"><button type="button" data-v="fixed" class="on">雪湖</button><button type="button" data-v="sakura">樱花</button><button type="button" data-v="random">每局打乱</button></div></div>
+        <div class="srow"><span class="flabel">没钱了</span><div class="seg" data-for="broke"><button type="button" data-v="out" class="on">出局</button><button type="button" data-v="rest">歇 3 轮再回来</button></div></div>
+        <div id="seats-row" class="srow hidden"><span class="flabel">座位</span><div class="seg" data-for="seats"><button type="button" data-v="2">2</button><button type="button" data-v="3">3</button><button type="button" data-v="4" class="on">4</button><button type="button" data-v="5">5</button><button type="button" data-v="6">6</button></div></div>
+        <div class="srow"><span class="flabel">机器人</span><div class="seg multi" id="bot-picks">
+          <button type="button" class="pick" data-bot="steady" title="留钱再买">稳稳</button>
+          <button type="button" class="pick" data-bot="greedy" title="见地就买">贪贪</button>
+          <button type="button" class="pick" data-bot="random" title="随手乱来">骰骰</button>
+        </div></div>
+        <div class="srow"><span class="flabel">角色池</span><div class="seg" data-for="allRoles"><button type="button" data-v="0" class="on">按各自收藏</button><button type="button" data-v="1">全角色开放</button></div></div>
+        <div class="srow" id="name-row"><label class="flabel" for="myname">名字</label><input id="myname" value="" placeholder="请输入名字" maxlength="24"></div>
+        <input type="hidden" id="mode" value="classic"><input type="hidden" id="rounds" value="30"><input type="hidden" id="goal" value="2">
+        <input type="hidden" id="map" value="fixed"><input type="hidden" id="broke" value="out"><input type="hidden" id="seats" value="4"><input type="hidden" id="allRoles" value="0">
+      </div>
+      <p id="bot-tip" class="bot-tip"></p>
+      <p id="lobby-error" role="alert" class="error hidden"></p>
+      <button id="create" class="primary">开桌并入座</button>
+    </div>
+  </section>
+
+  <section id="table" class="hidden">
+    <div class="topbar">
+      <button id="back" class="ghost round" aria-label="回到房间列表">‹</button>
+      <span class="titles"><span id="room-title"></span><span id="room-status"></span></span>
+      <button type="button" id="speed" class="ghost hidden">快进 ×6</button>
+      <button id="guide" class="ghost">📖 图鉴</button>
+    </div>
+    <div class="layout">
+      <div>
+        <div id="race-strip" class="card race-strip hidden"></div>
+        <div class="board-wrap"><div id="board" class="board"></div><div id="fx" class="fx" aria-hidden="true"><div class="ambient"></div></div></div>
+        <p class="legend">点格子看详情 · 地主的颜色圈住格子 · <span class="lamp-dot"></span> 暖灯 · <span class="frost-mark">❄</span> 冻住</p>
+      </div>
+      <aside class="side">
+        <div id="turn-box" class="card turn"></div>
+        <nav class="tabs" id="tabs">
+          <button type="button" data-tab="players" class="on">玩家</button>
+          <button type="button" data-tab="me" id="tab-me" class="hidden">我的</button>
+          <button type="button" data-tab="chat">桌边</button>
+          <button type="button" data-tab="log">经过</button>
+        </nav>
+        <div class="tab-panels card">
+          <div class="tab-panel on" data-panel="players"><ul id="players"></ul></div>
+          <div class="tab-panel" data-panel="me" id="my-items"><div id="my-items-body"></div></div>
+          <div class="tab-panel" data-panel="chat"><ul id="chat"></ul>
+            <form id="say-form" class="row hidden"><input id="say-input" maxlength="200" placeholder="说一句"><button>说</button></form>
+          </div>
+          <div class="tab-panel" data-panel="log"><ol id="log"></ol></div>
+        </div>
+      </aside>
+    </div>
+  </section>
+</main>
+<div id="rooms-sheet" class="sheet hidden"><div class="sheet-card"><div class="sheet-head"><b>房间</b><span class="head-btns"><button id="refresh" class="ghost">刷新</button><button id="rooms-close" class="ghost">关闭</button></span></div>
+  <p class="note" id="ai-note"><span>🐾</span><span>可以邀请其他玩家凭房间号入座，坐满自动开局。</span></p>
+  <ul id="room-list"></ul></div></div>
+<div id="sheet" class="sheet hidden"><div class="sheet-card"><div class="sheet-head"><b id="sheet-title"></b><button id="sheet-close" class="ghost">关闭</button></div><div id="sheet-body"></div></div></div>
+<div id="reveal-modal" class="sheet reveal-modal hidden" role="dialog" aria-modal="true" aria-labelledby="reveal-heading">
+  <div class="sheet-card reveal-card">
+    <div id="reveal-stage" class="reveal-stage hidden">
+      <div class="reveal-crest" aria-hidden="true">❄️</div>
+      <p id="reveal-heading" class="reveal-wait">正在雪湖寻访新角色……</p>
+      <button type="button" id="reveal-skip" class="ghost">跳过动画</button>
+    </div>
+    <div id="reveal-result" class="reveal-result hidden"></div>
+  </div>
+</div>
+<script type="module" src="app.js?v=20261225b"></script>
+</body>
+</html>
